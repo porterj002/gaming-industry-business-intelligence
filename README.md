@@ -72,16 +72,18 @@ I also included explanatory notes and insights throughout the report to make the
 
 ### DAX Measures
 
-I used DAX measures to calculate sales metrics and create results that respond to publisher selections. These measures help keep the report consistent across its two pages.
+I created reusable DAX measures to calculate key metrics and support interactive comparisons across the report.
 
-| Measure | Purpose |
-|---|---|
-| Recorded Global Sales (M) | Calculates total recorded worldwide software sales, expressed in millions of units. |
-| Game-Platform Release Count | Counts game-platform release records in the dataset. |
-| Total Platforms | Counts distinct platforms within the current filter context. |
-| Top Platform | Identifies the platform with the highest recorded software sales for the selected publisher. |
+| Measure | DAX functions | Purpose |
+|---|---|---|
+| Recorded Global Sales (M) | `SUM()` | Calculates total estimated worldwide software sales in millions of units. |
+| Game-Platform Release Count | `COUNTROWS()` | Counts the game-platform release records included in the current filter context. |
+| Total Platforms | `DISTINCTCOUNT()` | Counts the number of distinct gaming platforms. |
+| Top Platform | `VAR`, `TOPN()`, `VALUES()`, `CONCATENATEX()` | Identifies the platform with the highest recorded software sales for the selected publisher. |
 
-DAX measures recalculate according to the relevant report filters. I also configured visual interactions so certain charts retain overall-market rankings, allowing users to compare an individual publisher's performance against the full dataset.
+These measures respond to the report's applicable filters, allowing users to explore individual publishers without needing separate calculations for each one.
+
+For the Top Platform measure, I used `TOPN()` to rank platforms by recorded global sales and `CONCATENATEX()` to return the leading platform as text for a KPI card. This allows the displayed platform to update when users change the publisher selection.
 
 ## Data and Limitations
 
