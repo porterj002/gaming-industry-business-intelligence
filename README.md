@@ -3,7 +3,7 @@
 
 ## About This Project
 
-I created this project to explore how video game sales have varied across publishers, platforms, genres, and geographic markets over time.
+I created this project to explore how video game sales have varied across publishers, platforms, and geographic markets over time.
 
 As a Business Analytics student and lifelong video game enthusiast, I wanted to apply the skills I've been developing in Power BI, Power Query, and DAX to an industry I'm genuinely interested in.
 
