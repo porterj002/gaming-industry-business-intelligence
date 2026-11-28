@@ -5,7 +5,7 @@
 
 I created this project to explore how video game sales have varied across publishers, platforms, and geographic markets over time.
 
-As a Business Analytics student and lifelong video game enthusiast, I wanted to bring together my interest in gaming and the analytical skills I've been developing through my coursework.
+As a Business Analytics student and lifelong video game fan, I wanted to bring together my interest in gaming and the analytical skills I've been developing through my coursework.
 
 The result is a two-page interactive dashboard that looks at the data from two perspectives: overall market performance and historical platform trends.
 
