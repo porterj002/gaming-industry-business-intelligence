@@ -5,7 +5,7 @@
 
 I created this project to explore how video game sales have varied across publishers, platforms, and geographic markets over time.
 
-As a Business Analytics student and lifelong video game enthusiast, I wanted to apply the skills I've been developing in Power BI, Power Query, and DAX to an industry I'm genuinely interested in.
+As a Business Analytics student and lifelong video game enthusiast, I wanted to bring together my interest in gaming and the analytical skills I've been developing through my coursework.
 
 The result is a two-page interactive dashboard that looks at the data from two perspectives: overall market performance and historical platform trends.
 
@@ -81,8 +81,6 @@ I created reusable DAX measures to calculate key metrics and support interactive
 | Total Platforms | `DISTINCTCOUNT()` | Counts the number of distinct gaming platforms. |
 | Top Platform | `VAR`, `TOPN()`, `VALUES()`, `CONCATENATEX()` | Identifies the platform with the highest recorded software sales for the selected publisher. |
 
-These measures respond to the report's applicable filters, allowing users to explore individual publishers without needing separate calculations for each one.
-
 For the Top Platform measure, I used `TOPN()` to rank platforms by recorded global sales and `CONCATENATEX()` to return the leading platform as text for a KPI card. This allows the displayed platform to update when users change the publisher selection.
 
 ### Data Preparation with Power Query
@@ -133,4 +131,4 @@ The report includes imported data and can be explored without refreshing. Refres
 
 ## Next Steps
 
-I plan to continue developing this project by adding SQL analysis and Python-based data preparation and validation. My goal is to expand the dashboard into a more complete business intelligence workflow, from preparing and organizing the data to analyzing and presenting the results.
+I plan to expand this project with SQL-based analysis and Python data preparation to explore the dataset beyond Power BI and build a more complete business intelligence workflow.
