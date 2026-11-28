@@ -131,4 +131,4 @@ The report includes imported data and can be explored without refreshing. Refres
 
 ## Next Steps
 
-I plan to expand this project with SQL-based analysis and Python data preparation to explore the dataset beyond Power BI and build a more complete business intelligence workflow.
+I plan to expand this project with SQL analysis and Python-based data preparation and validation, building on the Power BI dashboard to demonstrate a more complete business intelligence workflow.
