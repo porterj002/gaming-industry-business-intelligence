@@ -70,6 +70,19 @@ Some of the techniques demonstrated include:
 
 I also included explanatory notes and insights throughout the report to make the findings easier to interpret.
 
+### DAX Measures
+
+I used DAX measures to calculate sales metrics and create results that respond to publisher selections. These measures help keep the report consistent across its two pages.
+
+| Measure | Purpose |
+|---|---|
+| Recorded Global Sales (M) | Calculates total recorded worldwide software sales, expressed in millions of units. |
+| Game-Platform Release Count | Counts game-platform release records in the dataset. |
+| Total Platforms | Counts distinct platforms within the current filter context. |
+| Top Platform | Identifies the platform with the highest recorded software sales for the selected publisher. |
+
+DAX measures recalculate according to the relevant report filters. I also configured visual interactions so certain charts retain overall-market rankings, allowing users to compare an individual publisher's performance against the full dataset.
+
 ## Data and Limitations
 
 This project uses a historical video game sales dataset containing information about game titles, platforms, publishers, release years, and estimated regional software sales.
@@ -91,7 +104,6 @@ This project uses the [Video Game Sales dataset](https://www.kaggle.com/datasets
 The dataset contains 16,598 records covering video game titles, platforms, publishers, genres, release years, and estimated regional and global software sales.
 
 The original dataset is credited to its Kaggle publisher. The Power BI report, DAX measures, visualizations, and analysis presented here are my own work.
-All Power BI visualizations, DAX measures, analysis, and dashboard design in this repository are my own work.
 
 ## Viewing the Dashboard
 
