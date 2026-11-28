@@ -126,16 +126,10 @@ The original dataset is credited to its Kaggle publisher. The Power BI report, D
 
 ## Viewing the Dashboard
 
-The full interactive report is available in the file `Gaming_Industry_Intelligence.pbix`.
+The interactive Power BI report is available in [`Gaming_Industry_Intelligence.pbix`](Gaming_Industry_Intelligence.pbix), with screenshots of both dashboard pages provided above.
 
-To explore it:
+The report includes imported data and can be explored without refreshing. Refreshing requires a compatible version of Power BI Desktop and access to the [original Kaggle dataset](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales), with the source file path updated as needed.
 
-1. Download the `.pbix` file from this repository.
-2. Open it in Microsoft Power BI Desktop.
-3. Navigate between the Sales Overview and Platform Trends pages.
-4. Use the publisher filters to explore the data.
-
-Screenshots of both pages are included above for anyone who wants to preview the report without downloading Power BI.
 
 ## Next Steps
 
