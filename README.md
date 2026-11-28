@@ -85,6 +85,23 @@ These measures respond to the report's applicable filters, allowing users to exp
 
 For the Top Platform measure, I used `TOPN()` to rank platforms by recorded global sales and `CONCATENATEX()` to return the leading platform as text for a KPI card. This allows the displayed platform to update when users change the publisher selection.
 
+### Data Preparation with Power Query
+
+I used Power Query to import and prepare the video game sales dataset before building the dashboard.
+
+The preparation process involved four steps:
+
+| Step | Description |
+|---|---|
+| Source | Imported the original video game sales CSV file. |
+| Promoted Headers | Set the first row as column headers. |
+| Changed Type | Assigned appropriate data types to all 11 columns, including integers for rank and release year, text for game information, and decimal numbers for regional sales. |
+| Replaced Errors | Replaced conversion errors in the `Year` column with null values so records with invalid years could be retained without causing data type errors. |
+
+This preparation allowed me to use numerical sales fields in DAX calculations while keeping categorical fields available for filtering and comparisons.
+
+Records without valid release years are excluded from the year-based visualizations, but remain available for analyses that do not depend on release year.
+
 ## Data and Limitations
 
 This project uses a historical video game sales dataset containing information about game titles, platforms, publishers, release years, and estimated regional software sales.
