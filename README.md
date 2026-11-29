@@ -127,8 +127,3 @@ The original dataset is credited to its Kaggle publisher. The Power BI report, D
 The interactive Power BI report is available in [`Gaming_Industry_Intelligence.pbix`](Gaming_Industry_Intelligence.pbix), with screenshots of both dashboard pages provided above.
 
 The report includes imported data and can be explored without refreshing. Refreshing requires a compatible version of Power BI Desktop and access to the [original Kaggle dataset](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales), with the source file path updated as needed.
-
-
-## Next Steps
-
-I plan to expand this project with SQL analysis and Python-based data preparation and validation, building on the Power BI dashboard to demonstrate a more complete business intelligence workflow.
