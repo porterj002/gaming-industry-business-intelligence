@@ -10,6 +10,11 @@ The project started as a **two-page Power BI dashboard** and expanded into SQL a
 
 **Tools:** Power BI · Power Query · DAX · SQL Server · Python (pandas)
 
+[Power BI report](Gaming_Industry_Intelligence.pbix) · [SQL analysis](sql/README.md) · [Python analysis](python/README.md)
+
+Games released in the late 2000s account for some of the highest cumulative sales totals in the dataset.
+
+
 ## Power BI Dashboard
 
 ### 1. Sales Overview
