@@ -1,139 +1,110 @@
 # Gaming Industry Intelligence
-### Exploring Historical Video Game Sales with Power BI
 
-## About This Project
+### Video Game Sales Analysis | Power BI, SQL & Python
 
-I created this project to explore how video game sales have varied across publishers, platforms, and geographic markets over time.
+I'm a Business Analytics student and a lifelong video game fan, so I wanted to build a project around an industry I'm interested in.
 
-As a Business Analytics student and lifelong video game fan, I wanted to bring together my interest in gaming and the analytical skills I've been developing through my coursework.
+I used a historical video game sales dataset to explore which publishers and platforms performed best, how sales differed across regions, and how those patterns varied by game release year.
 
-The result is a two-page interactive dashboard that looks at the data from two perspectives: overall market performance and historical platform trends.
+The project started as a **two-page Power BI dashboard** and expanded into SQL and Python analysis.
 
-**Tools used:** Microsoft Power BI, Power Query, DAX
+**Tools:** Power BI · Power Query · DAX · SQL Server · Python (pandas)
 
-## Dashboard Overview
+## Power BI Dashboard
 
 ### 1. Sales Overview
 
 ![Sales Overview Dashboard](SalesOverview.png)
 
-The Sales Overview page focuses on which publishers, game titles, and regions account for the largest shares of recorded sales.
+This page looks at overall sales performance, including:
 
-It includes:
-- Total recorded global sales and game-platform release count
-- Top 10 publishers by recorded software sales
-- Top 10 bestselling game titles
+- Top 10 publishers and bestselling games
+- Global software sales and game-platform release count
 - Regional sales distribution
 - Interactive publisher filtering
 
-**What I found**
+**A few findings:**
 
-Nintendo leads publishers in recorded global software sales, and *Wii Sports* is the highest-selling title in the dataset.
+Nintendo leads publishers in estimated global software sales, with *Wii Sports* ranking as the bestselling individual game title in the dataset.
 
-North America represents approximately 49.3% of recorded sales, followed by Europe at 27.3%. These differences illustrate how sales in the dataset are distributed across geographic markets.
+North America accounts for approximately **49.3%** of recorded sales, followed by Europe at **27.3%**.
 
-The publisher filter allows users to explore individual publishers' game sales while keeping the overall publisher rankings available for comparison.
+The publisher filter lets users explore specific companies while keeping the overall rankings visible for comparison.
 
 ### 2. Platform Trends
 
 ![Platform Trends Dashboard](PlatformTrends.png)
 
-The Platform Trends page examines which platforms accumulated the most recorded game sales and how those sales changed across release years.
+This page focuses on platform performance and historical trends, including:
 
-It includes:
-- Number of distinct platforms
-- Top-performing platform for the selected publisher
-- Overall platform sales treemap
-- Annual sales comparison for the five leading platforms
-- Historical game sales by release year
+- Highest-selling gaming platforms
+- Sales comparisons across release years
+- Total number of distinct platforms
+- Top-performing platform for a selected publisher
 
-**What I found**
+**A few findings:**
 
-The PlayStation 2 leads cumulative recorded software sales in the dataset, followed by the Xbox 360 and PlayStation 3.
+The PlayStation 2 has the highest cumulative software sales in the dataset, followed by the Xbox 360 and PlayStation 3.
 
-The historical comparison also shows how different platforms reached their strongest recorded sales during different periods. Among the leading platforms, annual sales were particularly concentrated in the late 2000s.
-
-The publisher filter makes it possible to compare a publisher's platform performance while preserving the overall platform rankings as a reference.
+The historical charts also show how the strongest periods differed between platforms, with many of the leading platforms' game releases concentrated in the late 2000s.
 
 ## How I Built It
 
-I developed the report in Power BI, using Power Query for data preparation and DAX measures to support calculations and interactive analysis.
+I used **Power Query** to prepare the CSV data, including assigning data types and handling invalid release-year values.
 
-Some of the techniques demonstrated include:
-
-- Calculating recorded sales totals and game-platform release counts
-- Counting distinct platforms
-- Identifying top-performing platforms
-- Ranking publishers and game titles by recorded sales
-- Comparing sales across geographic regions and release years
-- Configuring visual interactions so users can explore publisher-specific results without losing the overall market context
-
-I also included explanatory notes and insights throughout the report to make the findings easier to interpret.
+Some records had missing or invalid years. Rather than deleting those games, I replaced year conversion errors with null values. This allowed me to keep the records for overall sales analysis while excluding them from charts that require a valid release year.
 
 ### DAX Measures
 
-I created reusable DAX measures to calculate key metrics and support interactive comparisons across the report.
+I created DAX measures to calculate the main dashboard metrics and support interactive filtering.
 
-| Measure | DAX functions | Purpose |
+| Measure | Main DAX Functions | What It Does |
 |---|---|---|
-| Recorded Global Sales (M) | `SUM()` | Calculates total estimated worldwide software sales in millions of units. |
-| Game-Platform Release Count | `COUNTROWS()` | Counts the game-platform release records included in the current filter context. |
-| Total Platforms | `DISTINCTCOUNT()` | Counts the number of distinct gaming platforms. |
-| Top Platform | `VAR`, `TOPN()`, `VALUES()`, `CONCATENATEX()` | Identifies the platform with the highest recorded software sales for the selected publisher. |
+| Recorded Global Sales (M) | `SUM()` | Calculates total estimated software sales |
+| Game-Platform Release Count | `COUNTROWS()` | Counts records in the current filter context |
+| Total Platforms | `DISTINCTCOUNT()` | Counts unique gaming platforms |
+| Top Platform | `VAR`, `TOPN()`, `VALUES()`, `CONCATENATEX()` | Finds the highest-selling platform for the selected publisher |
 
-For the Top Platform measure, I used `TOPN()` to rank platforms by recorded global sales and `CONCATENATEX()` to return the leading platform as text for a KPI card. This allows the displayed platform to update when users change the publisher selection.
+One of the more interesting measures to build was **Top Platform**. I used `TOPN()` to identify the highest-selling platform and `CONCATENATEX()` to display its name in a KPI card. The result updates when a different publisher is selected.
 
-### Data Preparation with Power Query
+I also configured visual interactions so that users can filter publisher-specific results without losing the overall market comparisons.
 
-I used Power Query to import and prepare the video game sales dataset before building the dashboard.
+## SQL & Python Analysis
 
-The preparation process involved four steps:
+After building the dashboard, I wanted to see how I could analyze the same data using other tools.
 
-| Step | Description |
+**[SQL Analysis](sql/README.md)**
+
+Using SQL Server and SSMS, I wrote 10 queries covering data validation, publisher and regional sales, platform performance, CTEs, and window functions. I also compared results with Power BI to check consistency.
+
+**[Python Analysis](python/README.md)**
+
+Using Python and pandas, I checked the dataset for missing values and duplicates, calculated publisher and regional sales totals, and exported the results to CSV files.
+
+One interesting issue I found was that pandas reported **58 missing publishers**, while SQL Server reported zero. After investigating the original CSV, I found that the publisher names were recorded as `"N/A"`. Pandas interpreted these as missing values, while SQL Server had imported them as text.
+
+## Data Source & Limitations
+
+**Dataset:** [Video Game Sales — Anand Shaw, Kaggle](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales)
+
+The dataset contains **16,598 game-platform records** with information about titles, publishers, platforms, genres, release years, and regional software sales.
+
+A few things to keep in mind:
+
+- Sales are estimated cumulative **software units sold (millions)**, not revenue or console hardware sales.
+- Each record represents a game on a specific platform, so a title can appear multiple times.
+- The historical charts focus on release years from 1980 through 2015. Release year does not tell us when the sales occurred.
+- The dataset is incomplete, especially for more recent years, and shouldn't be treated as a complete picture of the gaming industry.
+
+## Project Files
+
+| File / Folder | Contents |
 |---|---|
-| Source | Imported the original video game sales CSV file. |
-| Promoted Headers | Set the first row as column headers. |
-| Changed Type | Assigned appropriate data types to all 11 columns, including integers for rank and release year, text for game information, and decimal numbers for regional sales. |
-| Replaced Errors | Replaced conversion errors in the `Year` column with null values so records with invalid years could be retained without causing data type errors. |
+| [Gaming_Industry_Intelligence.pbix](Gaming_Industry_Intelligence.pbix) | Interactive Power BI report |
+| `SalesOverview.png` | Sales Overview dashboard screenshot |
+| `PlatformTrends.png` | Platform Trends dashboard screenshot |
+| [sql/](sql/README.md) | SQL queries and documentation |
+| [python/](python/README.md) | Python script, CSV outputs, and documentation |
 
-This preparation allowed me to use numerical sales fields in DAX calculations while keeping categorical fields available for filtering and comparisons.
+**To explore the dashboard:** Download the `.pbix` file and open it in Power BI Desktop. The data is already imported, so you can explore the report without refreshing it. To refresh the source data, update the CSV file path in Power Query.
 
-Records without valid release years are excluded from the year-based visualizations, but remain available for analyses that do not depend on release year.
-
-## Data and Limitations
-
-This project uses a historical video game sales dataset containing information about game titles, platforms, publishers, release years, and estimated regional software sales.
-
-There are several important limitations to consider:
-
-- Sales figures represent estimated video game software sales in millions of units, not hardware console sales.
-- Each dataset record represents a game-platform release, so the record count is not necessarily the number of unique games.
-- The historical charts focus on releases from 1980 through 2015.
-- Records without a release year are excluded from year-based analysis.
-- Coverage is incomplete, particularly for later years. The results should not be interpreted as a complete record of the video game industry.
-
-These limitations are important when interpreting trends or comparing performance across time periods.
-
-### Data Source and Attribution
-
-This project uses the [Video Game Sales dataset](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales) published by **Anand Shaw** on Kaggle.
-
-The dataset contains 16,598 records covering video game titles, platforms, publishers, genres, release years, and estimated regional and global software sales.
-
-The original dataset is credited to its Kaggle publisher. The Power BI report, DAX measures, visualizations, and analysis presented here are my own work.
-
-## Viewing the Dashboard
-
-The interactive Power BI report is available in [`Gaming_Industry_Intelligence.pbix`](Gaming_Industry_Intelligence.pbix), with screenshots of both dashboard pages provided above.
-
-The report includes imported data and can be explored without refreshing. Refreshing requires a compatible version of Power BI Desktop and access to the [original Kaggle dataset](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales), with the source file path updated as needed.
-
-## SQL Analysis
-
-I expanded this project with [SQL analysis](sql/README.md) using Microsoft SQL Server and SSMS to validate data quality, examine publisher and regional sales, and explore historical platform performance.
-
-The analysis includes 10 queries demonstrating aggregation, filtering, grouping, CTEs, and window functions. I also compared several SQL results against my Power BI dashboard to check consistency across tools.
-
-## Next Steps
-
-I plan to further expand this project with Python-based data preparation and validation.
