@@ -27,6 +27,7 @@ The script contains **10 queries** covering four areas.
 | Missing release years | 271 |
 | SQL `NULL` publishers | 0 |
 | Blank publishers | 0 |
+| Publishers labeled `N/A` | 58 |
 
 About **1.6% of records** had no release year. I kept those records in the overall sales totals and excluded them from release-year analysis.
 
