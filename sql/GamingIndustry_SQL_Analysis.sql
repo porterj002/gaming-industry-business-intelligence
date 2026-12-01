@@ -25,11 +25,11 @@ SELECT
 FROM dbo.vgsales
 WHERE [Year] IS NULL;
 
--- Query 1.3: Missing Publisher Values
-
-SELECT COUNT(*) AS MissingPublishers
-FROM dbo.vgsales
-WHERE [Publisher] IS NULL;
+-- Query 1.3: NULL and N/A Publisher Values
+SELECT
+    COUNT(*) - COUNT(Publisher) AS NullPublishers,
+    COUNT(CASE WHEN TRIM(Publisher) = 'N/A' THEN 1 END) AS NAPublishers
+FROM dbo.vgsales;
 
 -- Query 1.4: Blank Publisher Values
 
