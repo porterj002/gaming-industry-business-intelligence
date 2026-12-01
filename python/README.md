@@ -81,13 +81,16 @@ Both sales analyses were exported to CSV files for easier access.
 
 ## How to Run
 
-1. Download the [original video game sales dataset](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales).
-2. Save the file as `vgsales.csv` in the same working directory as the Python script.
-3. Install pandas using `pip install pandas`, if needed.
-4. Run `video_game_sales_analysis.py` in Thonny or another Python environment.
+1. Download `vgsales.csv` from the [Video Game Sales dataset on Kaggle](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales).
+2. Place `vgsales.csv` in the `python/` folder alongside `video_game_sales_analysis.py`.
+3. Open a terminal in the `python/` folder and run:
 
-The script prints the data validation results and sales summaries, then generates the two CSV output files.
+   ```powershell
+   python -m pip install pandas
+   python video_game_sales_analysis.py
+   ```
 
+The script prints the data validation results and sales summaries, then writes `top_publishers.csv` and `regional_sales.csv` to the same folder.
 ## Dataset & Limitations
 
 **Source:** [Video Game Sales — Anand Shaw, Kaggle](https://www.kaggle.com/datasets/anandshaw2001/video-game-sales)
