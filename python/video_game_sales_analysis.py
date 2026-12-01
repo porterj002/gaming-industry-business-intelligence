@@ -86,4 +86,9 @@ regional_sales = df[
 print(regional_sales)
 
 # Export results to CSV
-regional_sales.to_csv("regional_sales.csv")
+regional_sales.to_csv(
+    "regional_sales.csv",
+    index_label="Region",
+    header=["Sales_Millions"],
+    float_format="%.2f",
+)
